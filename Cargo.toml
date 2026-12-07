@@ -197,12 +197,12 @@ uuid = { version = "1", default-features = false }
 wasi = { version = "0.14", default-features = false }
 wasi-preview1-component-adapter-provider = { version = "50", default-features = false }
 wasm-tokio = { version = "0.8.2", default-features = false }
-wasm-wave = { version = "0.261", default-features = false }
-wasmparser = { version = "0.263", default-features = false }
-wasmtime = { version = "50", default-features = false }
-wasmtime-cli-flags = { version = "50", default-features = false }
-wasmtime-wasi = { version = "50", default-features = false }
-wasmtime-wasi-http = { version = "50", default-features = false }
+wasm-wave = { version = "0.264.0", default-features = false }
+wasmparser = { version = "0.264.0", default-features = false }
+wasmtime = { version = "53.0.0-dev", default-features = false }
+wasmtime-cli-flags = { version = "53.0.0-dev", default-features = false }
+wasmtime-wasi = { version = "53.0.0-dev", default-features = false }
+wasmtime-wasi-http = { version = "53.0.0-dev", default-features = false }
 web-transport-quinn = { version = "0.13.5", default-features = false }
 wit-bindgen = { version = "0.60", default-features = false }
 wit-bindgen-core = { version = "0.60", default-features = false }
@@ -212,8 +212,8 @@ wit-bindgen-wrpc-js = { version = "0.1", default-features = false, path = "./cra
 wit-bindgen-wrpc-rust = { version = "0.12", default-features = false, path = "./crates/wit-bindgen-rust" }
 wit-bindgen-wrpc-rust-macro = { version = "0.12", default-features = false, path = "./crates/wit-bindgen-rust-macro" }
 wit-bindgen-wrpc-test = { version = "0.1", default-features = false, path = "./crates/wit-bindgen-test" }
-wit-component = { version = "0.263", default-features = false }
-wit-parser = { version = "0.254", default-features = false }
+wit-component = { version = "0.264.0", default-features = false }
+wit-parser = { version = "0.264.0", default-features = false }
 wrpc-cli = { version = "0.9", path = "./crates/cli", default-features = false }
 wrpc-http = { version = "0.2", path = "./crates/http", default-features = false }
 wrpc-introspect = { version = "0.8", default-features = false, path = "./crates/introspect" }
@@ -226,3 +226,50 @@ wrpc-wasi-keyvalue-redis = { version = "0.4", path = "./crates/wasi-keyvalue-red
 wrpc-wasmtime = { version = "0.2", path = "./crates/wasmtime", default-features = false }
 wrpc-wasmtime-cli = { version = "0.11", path = "./crates/wasmtime-cli", default-features = false }
 wrpc-webtransport = { version = "0.2", path = "./crates/webtransport", default-features = false }
+
+[patch.crates-io]
+wasmtime = { path = "/home/aaron/c/cm-gc/wasmtime/crates/wasmtime" }
+wasmtime-environ = { path = "/home/aaron/c/cm-gc/wasmtime/crates/environ" }
+wasmtime-wasi = { path = "/home/aaron/c/cm-gc/wasmtime/crates/wasi" }
+wasmtime-wasi-io = { path = "/home/aaron/c/cm-gc/wasmtime/crates/wasi-io" }
+wasmtime-wasi-http = { path = "/home/aaron/c/cm-gc/wasmtime/crates/wasi-http" }
+wasmtime-cli-flags = { path = "/home/aaron/c/cm-gc/wasmtime/crates/cli-flags" }
+wasmtime-internal-component-macro = { path = "/home/aaron/c/cm-gc/wasmtime/crates/component-macro" }
+wasmtime-internal-component-util = { path = "/home/aaron/c/cm-gc/wasmtime/crates/component-util" }
+wasmtime-internal-core = { path = "/home/aaron/c/cm-gc/wasmtime/crates/core" }
+wasmtime-internal-cranelift = { path = "/home/aaron/c/cm-gc/wasmtime/crates/cranelift" }
+wasmtime-internal-cache = { path = "/home/aaron/c/cm-gc/wasmtime/crates/cache" }
+wasmtime-internal-fiber = { path = "/home/aaron/c/cm-gc/wasmtime/crates/fiber" }
+wasmtime-internal-jit-debug = { path = "/home/aaron/c/cm-gc/wasmtime/crates/jit-debug" }
+wasmtime-internal-jit-icache-coherence = { path = "/home/aaron/c/cm-gc/wasmtime/crates/jit-icache-coherence" }
+wasmtime-internal-unwinder = { path = "/home/aaron/c/cm-gc/wasmtime/crates/unwinder" }
+wasmtime-internal-versioned-export-macros = { path = "/home/aaron/c/cm-gc/wasmtime/crates/versioned-export-macros" }
+wasmtime-internal-wit-bindgen = { path = "/home/aaron/c/cm-gc/wasmtime/crates/wit-bindgen" }
+wasmtime-internal-c-api-macros = { path = "/home/aaron/c/cm-gc/wasmtime/crates/c-api-macros" }
+wasmtime-internal-wmemcheck = { path = "/home/aaron/c/cm-gc/wasmtime/crates/wmemcheck" }
+wasmtime-internal-explorer = { path = "/home/aaron/c/cm-gc/wasmtime/crates/explorer" }
+wasmtime-internal-debugger = { path = "/home/aaron/c/cm-gc/wasmtime/crates/debugger" }
+wasmtime-internal-winch = { path = "/home/aaron/c/cm-gc/wasmtime/crates/winch" }
+pulley-interpreter = { path = "/home/aaron/c/cm-gc/wasmtime/pulley" }
+cranelift-codegen = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/codegen" }
+cranelift-frontend = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/frontend" }
+cranelift-entity = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/entity" }
+cranelift-native = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/native" }
+cranelift-module = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/module" }
+cranelift-object = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/object" }
+cranelift-jit = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/jit" }
+cranelift-bforest = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/bforest" }
+cranelift-bitset = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/bitset" }
+cranelift-control = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/control" }
+cranelift-assembler-x64 = { path = "/home/aaron/c/cm-gc/wasmtime/cranelift/assembler-x64" }
+winch-codegen = { path = "/home/aaron/c/cm-gc/wasmtime/winch/codegen" }
+wasmparser = { path = "/home/aaron/c/cm-gc/wasm-tools/crates/wasmparser" }
+wasm-encoder = { path = "/home/aaron/c/cm-gc/wasm-tools/crates/wasm-encoder" }
+wat = { path = "/home/aaron/c/cm-gc/wasm-tools/crates/wat" }
+wast = { path = "/home/aaron/c/cm-gc/wasm-tools/crates/wast" }
+wit-component = { path = "/home/aaron/c/cm-gc/wasm-tools/crates/wit-component" }
+wit-parser = { path = "/home/aaron/c/cm-gc/wasm-tools/crates/wit-parser" }
+wasm-metadata = { path = "/home/aaron/c/cm-gc/wasm-tools/crates/wasm-metadata" }
+wasmprinter = { path = "/home/aaron/c/cm-gc/wasm-tools/crates/wasmprinter" }
+wasm-wave = { path = "/home/aaron/c/cm-gc/wasm-tools/crates/wasm-wave" }
+wasm-compose = { path = "/home/aaron/c/cm-gc/wasm-tools/crates/wasm-compose" }
