@@ -255,3 +255,36 @@ pub fn async_paths_tyid(resolve: &Resolve, id: TypeId) -> (BTreeSet<VecDeque<Opt
         TypeDefKind::Unknown => unreachable!(),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::rpc_func_name;
+
+    #[test]
+    fn rpc_func_name_preserves_property_getter_setter_tags() {
+        let mut resolve = wit_parser::Resolve::default();
+        let mut map = wit_parser::SourceMap::default();
+        map.push_str(
+            "test.wit",
+            r#"
+            package test:props@0.1.0;
+            interface api {
+                resource r {
+                    ping: func();
+                }
+            }
+            "#,
+        );
+        let group = map.parse().map_err(|(_, e)| e).unwrap();
+        let pkg = resolve.push_group(group).unwrap();
+        let iface = resolve.packages[pkg].interfaces["api"];
+        let base = resolve.interfaces[iface].functions["[method]r.ping"].clone();
+        let mut getter = base.clone();
+        getter.name = "[method]r.[get]prop".to_owned();
+        let mut setter = base;
+        setter.name = "[method]r.[set]prop".to_owned();
+        assert_eq!(rpc_func_name(&getter), "r.[get]prop");
+        assert_eq!(rpc_func_name(&setter), "r.[set]prop");
+        assert_ne!(rpc_func_name(&getter), rpc_func_name(&setter));
+    }
+}
