@@ -2997,7 +2997,7 @@ version = "0.0.0"
 dependencies = [
  "codegen-macro",
  "wit-bindgen-core",
- "wit-parser 0.264.0",
+ "wit-parser 0.254.2",
 ]
 
 [[package]]
@@ -4446,7 +4446,7 @@ dependencies = [
  "serde",
  "serde_json",
  "toml",
- "wit-parser 0.264.0",
+ "wit-parser 0.254.2",
 ]
 
 [[package]]
@@ -4596,7 +4596,7 @@ dependencies = [
 name = "wrpc-introspect"
 version = "0.8.0"
 dependencies = [
- "wit-parser 0.264.0",
+ "wit-parser 0.254.2",
 ]
 
 [[package]]
@@ -4704,7 +4704,7 @@ dependencies = [
  "wasm-tokio",
  "wasmtime",
  "wasmtime-wasi",
- "wit-parser 0.264.0",
+ "wit-parser 0.254.2",
  "wrpc-introspect",
  "wrpc-test",
  "wrpc-transport",

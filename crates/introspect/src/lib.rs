@@ -40,24 +40,6 @@ pub fn rpc_func_name(func: &Function) -> &str {
             .expect("failed to strip `[method]` prefix"),
         FunctionKind::AsyncFreestanding => &func.name,
         FunctionKind::Freestanding => &func.name,
-        FunctionKind::Getter => func.name.strip_prefix("[get]").unwrap_or(&func.name),
-        FunctionKind::Setter => func.name.strip_prefix("[set]").unwrap_or(&func.name),
-        FunctionKind::MethodGetter(..) => func
-            .name
-            .strip_prefix("[method][get]")
-            .expect("failed to strip `[method][get]` prefix"),
-        FunctionKind::MethodSetter(..) => func
-            .name
-            .strip_prefix("[method][set]")
-            .expect("failed to strip `[method][set]` prefix"),
-        FunctionKind::StaticGetter(..) => func
-            .name
-            .strip_prefix("[static][get]")
-            .expect("failed to strip `[static][get]` prefix"),
-        FunctionKind::StaticSetter(..) => func
-            .name
-            .strip_prefix("[static][set]")
-            .expect("failed to strip `[static][set]` prefix"),
     }
 }
 
